@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: finance-management-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --app-dir fastapi
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: finance-management-db
+          property: connectionString
+
+databases:
+  - name: finance-management-db
+    plan: free
